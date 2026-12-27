@@ -48,4 +48,6 @@ jobs:
           SMTP_FROM: ci@example.com
           PLATFORM_ADMIN_SETUP_SECRET: ci-only-placeholder-not-for-production
           APP_MAIL_ENABLED: "false"
-        run: ./mvnw -B clean verify
+                run: |
+          chmod +x mvnw
+          ./mvnw -B clean verify
