@@ -1,0 +1,15 @@
+﻿target/
+build/
+.gradle/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+!.env.example
+
+application-local.properties
+application-prod.properties
