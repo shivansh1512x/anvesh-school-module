@@ -1,10 +1,11 @@
+
 name: ANVESH Backend CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   build:
@@ -32,7 +33,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
           cache: maven
 
       - name: Build and test
@@ -45,6 +46,6 @@ jobs:
           SMTP_USERNAME: ci-placeholder
           SMTP_PASSWORD: ci-placeholder
           SMTP_FROM: ci@example.com
-PLATFORM_ADMIN_SETUP_SECRET: ci-only-placeholder-not-for-production
-          APP_MAIL_ENABLED: false
+          PLATFORM_ADMIN_SETUP_SECRET: ci-only-placeholder-not-for-production
+          APP_MAIL_ENABLED: "false"
         run: ./mvnw -B clean verify
