@@ -1,4 +1,3 @@
-
 name: VPS Docker CI/CD
 
 on:
@@ -35,12 +34,23 @@ jobs:
 
       - name: Deploy to VPS
         uses: appleboy/ssh-action@v1.2.0
-
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+          DB_USERNAME: ${{ secrets.DB_USERNAME }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          ANVESH_JWT_SECRET_BASE64: ${{ secrets.ANVESH_JWT_SECRET_BASE64 }}
+          EMAIL_ENCRYPTION_KEY: ${{ secrets.EMAIL_ENCRYPTION_KEY }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          PLATFORM_ADMIN_SETUP_SECRET: ${{ secrets.PLATFORM_ADMIN_SETUP_SECRET }}
+          FRONTEND_BASE_URL: ${{ vars.FRONTEND_BASE_URL }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: 22
+          envs: DB_URL,DB_USERNAME,DB_PASSWORD,ANVESH_JWT_SECRET_BASE64,EMAIL_ENCRYPTION_KEY,SMTP_USERNAME,SMTP_PASSWORD,SMTP_FROM,PLATFORM_ADMIN_SETUP_SECRET,FRONTEND_BASE_URL
 
           script: |
             set -eu
